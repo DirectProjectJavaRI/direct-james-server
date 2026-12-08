@@ -5,10 +5,13 @@ import java.util.List;
 
 import jakarta.inject.Inject;
 
+import org.apache.commons.configuration2.ex.ConfigurationException;
+
 import org.apache.james.core.Domain;
 import org.apache.james.dnsservice.api.DNSService;
 import org.apache.james.domainlist.api.DomainListException;
 import org.apache.james.domainlist.lib.AbstractDomainList;
+import org.apache.james.domainlist.lib.DomainListConfiguration;
 import org.nhind.config.rest.DomainService;
 import org.nhindirect.common.rest.exceptions.ServiceException;
 import org.nhindirect.config.model.Address;
@@ -36,12 +39,25 @@ public class ConfigServiceDomainList extends AbstractDomainList
 		this.domService = domService;
 	}
 	
+	/*
+	 * James requires the domain list to be configured before use.  The configuration builder defaults
+	 * the default domain to localhost, which James would then add to the config service, so construct
+	 * the configuration without a default domain.
+	 */
+	public void initialize() throws ConfigurationException
+	{
+		configure(new DomainListConfiguration(false, false, null, Collections.emptyList(),
+				false, DomainListConfiguration.DEFAULT_EXPIRACY));
+	}
+	
     @Override
     public Domain getDefaultDomain() throws DomainListException 
     {
-    	// we really don't use the concept of a default domain
-    	// so just return some place holder
-    	return Domain.of("domain.com");
+    	// the config service has no concept of a default domain, so use the first
+    	// domain that it returns
+    	return getDomainListInternal().stream()
+    			.findFirst()
+    			.orElse(Domain.LOCALHOST);
     }
 	
 	@Override
@@ -49,7 +65,8 @@ public class ConfigServiceDomainList extends AbstractDomainList
 	{
 		try
 		{
-			return !domService.searchDomains(domain.name(), null).isEmpty();
+			// searchDomains does a partial name match, so use getDomain which matches the whole name
+			return domService.getDomain(domain.name()) != null;
 		}
 		catch (ServiceException e)
 		{
@@ -121,7 +138,7 @@ public class ConfigServiceDomainList extends AbstractDomainList
 	protected void doRemoveDomain(Domain domain) throws DomainListException {
 		try
 		{
-			if (containsDomainInternal(domain)) 
+			if (!containsDomainInternal(domain)) 
 				throw new DomainListException(domain.name() + " was not found.");
 			
 			domService.deleteDomain(domain.name());
