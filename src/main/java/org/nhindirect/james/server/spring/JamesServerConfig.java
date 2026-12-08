@@ -13,7 +13,6 @@ import org.apache.james.data.UsersRepositoryModuleChooser;
 import org.apache.james.filesystem.api.FileSystem;
 import org.apache.james.modules.MailboxModule;
 import org.apache.james.modules.MailetProcessingModule;
-import org.apache.james.modules.data.JPADataModule;
 import org.apache.james.modules.data.JPAUsersRepositoryModule;
 import org.apache.james.modules.data.SieveJPARepositoryModules;
 import org.apache.james.modules.queue.activemq.ActiveMQQueueModule;
@@ -49,6 +48,7 @@ import org.nhind.config.rest.AddressService;
 import org.nhind.config.rest.DomainService;
 import org.nhindirect.config.model.Domain;
 import org.nhindirect.james.server.modules.CustomLuceneSearchMailboxModule;
+import org.nhindirect.james.server.modules.HybridDataModule;
 import org.nhindirect.james.server.modules.WebAdminBasicAuthModule;
 import org.nhindirect.james.server.modules.RESTDataServiceModule;
 import org.apache.commons.io.FileUtils;
@@ -255,7 +255,7 @@ public class JamesServerConfig
 	            new ActiveMQQueueModule(),
 	            new NaiveDelegationStoreModule(),
 	            new DefaultProcessorsConfigurationProviderModule(),
-	            new JPADataModule(),
+	            new HybridDataModule(),
 	            new JPAMailboxModule(),
 	            new MailboxModule(),
 	            new CustomLuceneSearchMailboxModule(),
