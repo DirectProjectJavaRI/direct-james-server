@@ -18,7 +18,7 @@
     <parent>
 	   <groupId>org.springframework.boot</groupId>
 	   <artifactId>spring-boot-starter-parent</artifactId>
-	   <version>4.1.2</version>
+	   <version>4.2.0</version>
 	   <relativePath />
     </parent>	
     <developers>
@@ -39,12 +39,34 @@
        </license>
     </licenses>   
 	<properties>
+		<cf-env.version>4.0.3</cf-env.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<apache-james.version>3.9.1</apache-james.version>
 		<mq.version>6.2.7</mq.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
+			<!-- Pin java-cfenv to one version across all Direct modules.  Overrides the version managed by the spring-cloud-services BOM. -->
+			<dependency>
+				<groupId>io.pivotal.cfenv</groupId>
+				<artifactId>java-cfenv</artifactId>
+				<version>${cf-env.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.pivotal.cfenv</groupId>
+				<artifactId>java-cfenv-boot</artifactId>
+				<version>${cf-env.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.pivotal.cfenv</groupId>
+				<artifactId>java-cfenv-jdbc</artifactId>
+				<version>${cf-env.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.pivotal.cfenv</groupId>
+				<artifactId>java-cfenv-boot-pivotal-scs</artifactId>
+				<version>${cf-env.version}</version>
+			</dependency>
 			<!-- Pin all BouncyCastle artifacts to 1.87.  Must stay first: it overrides the 1.85.x BOM imported by spring-cloud-commons-dependencies. -->
 			<dependency>
 				<groupId>org.bouncycastle</groupId>
@@ -56,14 +78,14 @@
 	        <dependency>
 	            <groupId>io.pivotal.spring.cloud</groupId>
 	            <artifactId>spring-cloud-services-dependencies</artifactId>
-	            <version>4.4.1</version>
+	            <version>4.5.0</version>
 	            <type>pom</type>
 	            <scope>import</scope>
 	        </dependency>				
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
-				 <version>2025.1.4</version>
+				 <version>2026.0.0</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
