@@ -2,7 +2,9 @@ spring:
 
   threads:
     virtual:
-      enabled: true
+      # Disabled because virtual threads blocked in synchronized code, which the embedded Derby database uses
+      # heavily, stay pinned to their carrier threads on Java 21.
+      enabled: false
 
   cloud: 
     stream: 
