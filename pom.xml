@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.nhind</groupId>
 	<artifactId>direct-james-server</artifactId>
-	<version>8.1.0</version>
+	<version>8.2.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>Direct Java RI James Spring Boot Application</name>
     <description>irect Java RI James Spring Boot Application</description>	
@@ -164,13 +164,13 @@
 	    <dependency>
 	        <groupId>org.nhind</groupId>
 	        <artifactId>config-service-client</artifactId>
-	        <version>8.1.0</version>
+	        <version>8.2.0-SNAPSHOT</version>
 	    </dependency>	
 
 		<dependency>
 			<groupId>org.nhind</groupId>
 			<artifactId>gateway</artifactId>
-			<version>8.1.0</version>	
+			<version>8.2.0-SNAPSHOT</version>	
 		    <exclusions>
 		        <exclusion>
 		            <groupId>org.nhind</groupId>
@@ -206,6 +206,20 @@
 		    <groupId>org.apache.james</groupId>
 		    <artifactId>james-server-jpa-guice</artifactId>
 		    <version>${apache-james.version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcprov-jdk15on</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcmail-jdk15on</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcpkix-jdk15on</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>		    
 		<dependency>
 		    <groupId>org.apache.james</groupId>
@@ -285,6 +299,20 @@
 		    <groupId>org.apache.james</groupId>
 		    <artifactId>james-server-guice-webadmin</artifactId>
 		    <version>${apache-james.version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcprov-jdk15on</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcmail-jdk15on</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcpkix-jdk15on</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>	
 		<dependency>
 		    <groupId>org.apache.james</groupId>
